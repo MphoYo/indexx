@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Modern Blue Form — Alusa API</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
+  <style>
+    body {
+      background-color: #007bff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 15px; /* spacing for small screens */
+    }
+    .wrapper {
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 600px; /* good size for laptop */
+    }
+    h2.form-signin-heading {
+      text-align: center;
+      color: #007bff;
+      font-weight: bold;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+    label {
+      color: #007bff;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    input[type="text"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 2px solid #007bff;
+      border-radius: 5px;
+      background-color: #f8f9fa;
+      color: #333;
+      font-size: 16px;
+    }
+    button[type="submit"],
+    button#reloadButton {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 5px;
+      color: #ffffff;
+      font-size: 16px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: opacity 0.2s ease-in-out;
+    }
+    button[type="submit"] {
+      background-color: #007bff;
+    }
+    button#reloadButton {
+      background-color: #0056b3;
+      margin-bottom: 0;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+
+    /* 🔹 Mobile phones */
+    @media (max-width: 600px) {
+      .wrapper {
+        padding: 20px;
+      }
+      h2.form-signin-heading {
+        font-size: 18px;
+      }
+      input, select, button {
+        font-size: 14px;
+        padding: 10px;
+      }
+    }
+
+    /* 🔹 Tablets */
+    @media (min-width: 601px) and (max-width: 1024px) {
+      .wrapper {
+        padding: 25px;
+      }
+      h2.form-signin-heading {
+        font-size: 20px;
+      }
+      input, select, button {
+        font-size: 15px;
+        padding: 12px;
+      }
+    }
+
+    /* 🔹 Laptops and desktops */
+    @media (min-width: 1025px) {
+      .wrapper {
+        padding: 35px;
+      }
+      h2.form-signin-heading {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <form method="POST"
+          class="form-signin"
+          action="https://repository.isservices.co.za/bannerprocessing/process.aspx"
+          target="_blank"
+          rel="noopener">
+      <h2 class="form-signin-heading">Alusa API</h2>
+
+      <label for="Name">Name:</label>
+      <input id="Name" type="text" class="form-control" name="Name" placeholder="Name" required />
+
+      <label for="lastname">Surname:</label>
+      <input id="lastname" type="text" class="form-control" name="lastname" placeholder="Surname" required />
+
+      <label for="tel">Cell Number:</label>
+      <input id="tel" type="tel" class="form-control" name="tel"
+             placeholder="e.g. 0821234567 or +27821234567"
+             pattern="(0[6-8][0-9]{8}|\+27[6-8][0-9]{8})"
+             title="Use 0XXXXXXXXX or +27XXXXXXXXX (starts with 6, 7, or 8)." required />
+
+      <label for="VDN">Campaign VDN:</label>
+      <select id="VDN" name="VDN" required class="form-control">
+        <option value="" disabled selected>Select a Campaign</option>
+        <option value="BALSA">Bus A&amp;G</option>
+        <option value="BBLSA">Bus Budget</option>
+        <option value="BDLSA">Bus Dial Direct</option>
+        <option value="BFLSA">Bus FFW</option>
+        <option value="BMDAA">Business Ins (BMDAA)</option> <!-- ✅ Added -->
+      </select>
+
+      <input type="hidden" name="UPS" value="UPS" />
+
+      <label for="Comments">Vehicle Description:</label>
+      <input id="Comments" type="text" class="form-control" name="Comments" placeholder="Vehicle Description" />
+
+      <button class="btn btn-lg btn-primary btn-block" type="submit">Submit</button>
+      <button id="reloadButton" type="button">Reload Page</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("reloadButton").addEventListener("click", function () {
+      location.reload();
+    });
+  </script>
+
+</body>
+</html>
+
